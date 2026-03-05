@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SooqSwap | Final Pitch</title>
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f093fb;
+            --dark: #05070a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --shiva: #ffd700;
+            --madhav: #00ffff;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: var(--dark);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #e6edf3;
+        }
+
+        .viewport { width: 100%; height: 100%; perspective: 1000px; }
+
+        .container {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            will-change: transform;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .slide {
+            flex: 0 0 100%; width: 100vw; height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 0 10%; position: relative;
+            background: radial-gradient(circle at center, #0f172a 0%, #05070a 100%);
+        }
+
+        .content-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 40px; width: 100%; max-width: 1100px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        h1 { font-size: 8rem; margin: 0; font-weight: 900; letter-spacing: -3px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 3.2rem; color: #fff; margin: 0 0 20px 0; font-weight: 800; border-left: 6px solid var(--primary); padding-left: 20px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.02);
+            padding: 30px; border-radius: 20px; text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+        .big-number { font-size: 4rem; font-weight: 900; color: var(--primary); display: block; }
+
+        .nav-dots {
+            position: fixed; right: 30px; top: 50%;
+            transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 15px; z-index: 100;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: 0.4s; }
+        .dot.active { background: var(--primary); transform: scale(1.8); box-shadow: 0 0 10px var(--primary); }
+
+        .founder-label { display: block; font-size: 0.7rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+        .founder-name { font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+<div class="nav-dots" id="dots"></div>
+
+<div class="viewport">
+    <div class="container" id="main-container">
+        
+        <section class="slide">
+            <h1>SooqSwap</h1>
+            <p style="font-size: 1.5rem; color: var(--secondary); letter-spacing: 10px; margin-top: -10px;">THE SKILL ECONOMY</p>
+            <div class="content-card" style="margin-top: 40px; background: rgba(255,255,255,0.01);">
+                <div style="display: flex; justify-content: space-around; align-items: center; width: 100%;">
+                    <div style="flex: 1; text-align: center;">
+                        <span class="founder-label">Co-Founder</span>
+                        <span class="founder-name">Shivanarayana Suresh</span>
+                    </div>
+                    <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.1);"></div>
+                    <div style="flex: 1; text-align: center;">
+                        <span class="founder-label">Co-Founder</span>
+                        <span class="founder-name">Madhav Nair</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>The Experience Paradox</h2>
+            <div class="grid">
+                <div class="content-card">
+                    <h3>The Problem</h3>
+                    <p>Existing platforms are dominated by professionals, leaving student talent untapped. Millions of students possess digital skills but lack a trusted, local marketplace to monetize them.</p>
+                </div>
+                <div class="content-card" style="border-color: #f85149;">
+                    <h3>The Risks</h3>
+                    <p>Students face significant barriers including global pricing competition, payment fraud, and a lack of campus-verified ecosystems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>Target & Market Need</h2>
+            <div class="grid">
+                <div class="stat-box">
+                    <span class="big-number">4.3Cr</span>
+                    <p>Indian Students pursuing degrees.</p>
+                </div>
+                <div class="stat-box" style="border-color: var(--accent);">
+                    <span class="big-number">22 Lakh</span>
+                    <p>Targetable 5% Market Share.</p>
+                </div>
+            </div>
+            <div class="content-card" style="margin-top: 20px;">
+                <p><strong>Primary:</strong> Students (18-25) seeking financial independence and flexible work.</p>
+                <p><strong>Secondary:</strong> Campus clubs and micro-businesses needing affordable, verified services.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>The Concept: SooqSwap</h2>
+            <div class="content-card">
+                <p style="font-size: 1.4rem;">A student-focused e-commerce marketplace for <strong>services</strong>.</p>
+                <div class="grid" style="margin-top: 20px;">
+                    <div style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                        <strong>Step 1: Verify</strong><br>Students join a trusted campus ecosystem.
+                    </div>
+                    <div style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                        <strong>Step 2: Exchange</strong><br>Buy/Sell skills like design, coding, or tutoring.
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="slide">
+            <h1 style="font-size: 5rem;">Unlimited Potential</h1>
+            <div class="content-card" style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 1.5rem;">Connecting skills to needs within a trusted circle.</p>
+                <p style="color: var(--primary); font-weight: bold; font-size: 2rem;">Monetize Your Talent Today.</p>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    let isAnimating = false;
+    const slides = document.querySelectorAll('.slide');
+    const container = document.getElementById('main-container');
+    const dotsContainer = document.getElementById('dots');
+
+    slides.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === 0 ? ' active' : '');
+        dotsContainer.appendChild(d);
+    });
+    const dotElements = document.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+        if (isAnimating || index < 0 || index >= slides.length) return;
+        isAnimating = true;
+        currentSlide = index;
+        container.style.transform = `translateY(-${currentSlide * 100}%)`;
+        dotElements.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        setTimeout(() => { isAnimating = false; }, 850);
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+
+    let lastScroll = 0;
+    window.addEventListener('wheel', (e) => {
+        const now = Date.now();
+        if (now - lastScroll < 1100) return; 
+        if (Math.abs(e.deltaY) > 30) {
+            if (e.deltaY > 0) goToSlide(currentSlide + 1);
+            else goToSlide(currentSlide - 1);
+            lastScroll = now;
+        }
+    }, { passive: true });
+</script>
+</body>
+</html>
